@@ -2580,3 +2580,33 @@ button.pc-card { appearance: none; display: block; width: 100%; margin: 0; paddi
 @media (prefers-reduced-motion: reduce) { .ad-vcard img { transition: none; } .ad-vcard:hover img { transform: none; } }
 /* (user: "keep pic 2 chamfer", with a photo card's 6 px corner): the project cards take the same small corners */
 .ad-vcard { border-radius: 6px; }
+
+/* 2026-11-28 homepage "What we do" (user: "make pic 1 like pic 2", with the Architecture page's projects row): the
+   four entries as those tall cards; all four in view from 1100 px (the arrows then hide), a sideways row below */
+@media (min-width: 1100px) { .hm-vrail .ad-vitem { flex-basis: calc((100% - 48px) / 4); } }
+.hm-vrail .ad-vitem:focus-visible { outline: 2px solid #000; outline-offset: 3px; border-radius: 6px; }
+.ad-vcard--dwg { background: #f5f5f7; }
+.ad-vcard--dwg img { mix-blend-mode: multiply; }
+
+/* 2026-11-28 custom pieces grid (user: "add pic 2 to pic 3 row. zoom in on the product. display them like" the
+   Industrial Supply "All products" grid): white cells divided by hairlines, one piece per row, its render (framed
+   close) beside its drawing; the teal kitchen's row holds a third cell, the kitchen in its room. Under each picture,
+   centred and small, the caption, then the grey tag. The renders' #f5f5f7 ground is lifted to white, as there. */
+.ad-cat { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(24px, 3vw, 32px); border-top: 1px solid #d2d2d7; border-left: 1px solid #d2d2d7; }
+.ad-cc { margin: 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: clamp(22px, 3vw, 40px) clamp(16px, 2vw, 28px) 24px; border-right: 1px solid #d2d2d7; border-bottom: 1px solid #d2d2d7; background: #fff; text-align: center; }
+.ad-cc--2 { grid-column: span 3; }
+.ad-cc--3 { grid-column: span 2; }
+.ad-cm { width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+.ad-cm picture { display: block; width: 100%; height: 100%; }
+.ad-cm img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ad-cc--piece img { filter: brightness(1.045); }
+.ad-cc--room .ad-cm picture { height: auto; }
+.ad-cc--room .ad-cm img { height: auto; border-radius: 6px; }
+.ad-cc figcaption { margin-top: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 40ch; }
+.ad-cn { font-size: 13px; font-weight: 400; line-height: 1.35; color: #1d1d1f; }
+.ad-ct { font-size: 13px; font-weight: 500; line-height: 1.35; color: rgba(0, 0, 0, .6); }
+@media (max-width: 760px) {
+  .ad-cc { padding: 18px 10px; }
+  .ad-cc--3 { grid-column: span 3; }
+  .ad-cc--3.ad-cc--room { grid-column: span 6; }
+}
